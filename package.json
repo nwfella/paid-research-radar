@@ -1,0 +1,12 @@
+{
+  "name": "paid-research-radar-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static-site gate tooling for paid-research-radar (the collector is stdlib Python)",
+  "scripts": {
+    "gate": "node scripts/verify_site.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

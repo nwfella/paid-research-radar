@@ -1,0 +1,100 @@
+{
+ "profile": {
+  "strong": [
+   "airdrop",
+   "arbitrum",
+   "binance",
+   "bitcoin",
+   "blockchain",
+   "bnb",
+   "bsc",
+   "btc",
+   "coinbase",
+   "crypto",
+   "cryptocurrency",
+   "custody",
+   "dapp",
+   "defi",
+   "dex",
+   "digital asset",
+   "eth",
+   "ethereum",
+   "exchange",
+   "l2",
+   "layer 2",
+   "layer2",
+   "ledger",
+   "metamask",
+   "nft",
+   "on-chain",
+   "onchain",
+   "optimism",
+   "perp",
+   "perpetual",
+   "phantom",
+   "rabby",
+   "rainbow",
+   "self-custody",
+   "solana",
+   "stablecoin",
+   "staking",
+   "token",
+   "trading platform",
+   "trezor",
+   "uniswap",
+   "wallet",
+   "walletconnect",
+   "web3",
+   "yield"
+  ],
+  "medium": [
+   "fintech",
+   "payments",
+   "trading",
+   "investing",
+   "developer",
+   "api",
+   "security",
+   "smart contract",
+   "dashboard",
+   "data analytics",
+   "ai agent",
+   "developer tools",
+   "devops",
+   "cloud",
+   "mobile app",
+   "browser extension"
+  ],
+  "audit_ecosystems": [
+   "ETH",
+   "BASE",
+   "BSC",
+   "ARB",
+   "OP",
+   "SOL",
+   "POL",
+   "AVAX"
+  ],
+  "min_max_bounty": 25000
+ },
+ "digest": {
+  "max_items_per_section": 12,
+  "min_pay_dev": 100,
+  "min_pay_crypto": 0,
+  "state_ttl_days": 180
+ },
+ "watch": [
+  {
+   "name": "Kraken user research",
+   "url": "https://support.kraken.com/articles/13165000044820-user-research-at-kraken"
+  },
+  {
+   "name": "MetaMask news",
+   "url": "https://metamask.io/news"
+  },
+  {
+   "name": "Phantom homepage",
+   "url": "https://www.phantom.com/"
+  }
+ ]
+}

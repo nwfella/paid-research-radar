@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid Research &amp; Audit Radar</title>
+<meta name="description" content="Open paid user-research studies, smart-contract audit contests and bug bounty programs, refreshed daily.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2334d399'/%3E%3Cline x1='32' y1='32' x2='50' y2='14' stroke='%2334d399' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #121b2e;
+    --panel-2: #17223a;
+    --border: #24314f;
+    --text: #e6edf7;
+    --muted: #93a4c0;
+    --accent: #34d399;
+    --accent-ink: #052e20;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --violet: #c084fc;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --panel-2: #eef2f9;
+      --border: #d8e0ee;
+      --text: #0f172a;
+      --muted: #51617c;
+      --accent: #059669;
+      --accent-ink: #ffffff;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --blue: #1d4ed8;
+      --violet: #7e22ce;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+  header.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+  .eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { margin: 0; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.12; letter-spacing: -.02em; }
+  .lede { margin: 8px 0 0; max-width: 68ch; color: var(--muted); }
+  .stamp { text-align: right; color: var(--muted); font-size: 13px; }
+  .stamp b { color: var(--text); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0 14px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .stat .n { font-size: 26px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat .l { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .heartbeat { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .hb { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted);
+        background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .hb.stale .dot { background: var(--amber); }
+  .hb.err .dot { background: var(--red); }
+  .hb.err { color: var(--red); }
+  .banner { display: block; margin: 0 0 16px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--panel-2); font-size: 13.5px; }
+  .banner b { color: var(--amber); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 6px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab { cursor: pointer; border: 1px solid var(--border); background: var(--panel); color: var(--text);
+         border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13px; }
+  .tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+  .search { flex: 1 1 200px; min-width: 0; display: flex; }
+  .search input, select { width: 100%; font: inherit; font-size: 13.5px; color: var(--text); background: var(--panel);
+         border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; }
+  select { width: auto; cursor: pointer; }
+  .count { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+  section.group { margin: 26px 0 0; }
+  section.group[hidden] { display: none; }
+  .ghead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin: 0 0 12px; }
+  .ghead h2 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+  .ghead .sub { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 12px; }
+  article.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 16px 13px;
+                 display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11.5px; line-height: 1.2; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--panel-2); color: var(--muted); white-space: nowrap; }
+  .chip.src { color: var(--blue); }
+  .chip.soon { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 45%, var(--border)); }
+  .chip.tier-crypto { color: var(--violet); }
+  .chip.tier-dev { color: var(--accent); }
+  article h3 { margin: 0; font-size: 15.5px; line-height: 1.35; }
+  article h3 a { text-decoration: none; }
+  article h3 a:hover { text-decoration: underline; }
+  .org { color: var(--muted); font-size: 13px; }
+  .pay { font-size: 20px; font-weight: 750; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .pay small { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  details { font-size: 13px; color: var(--muted); }
+  summary { cursor: pointer; }
+  details p { margin: 6px 0 0; }
+  .cardfoot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+  .go { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-size: 13px; font-weight: 650; color: var(--accent); }
+  .go:hover { text-decoration: underline; }
+  .none { color: var(--muted); font-size: 13.5px; background: var(--panel); border: 1px dashed var(--border); border-radius: 12px; padding: 16px; }
+  footer.foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+  footer.foot p { margin: 0 0 8px; max-width: 90ch; }
+  footer.foot a { color: var(--accent); }
+  @media (max-width: 520px) {
+    .wrap { padding: 20px 14px 44px; }
+    .stamp { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">paid-research-radar</p>
+      <h1>Paid Research &amp; Audit Radar</h1>
+      <p class="lede">Open paid user-research studies, smart-contract audit contests and bug-bounty programs — filtered to crypto, wallets, dev and fintech work.</p>
+    </div>
+    <div class="stamp">
+      <div>Baked <b id="stamp">—</b></div>
+      <div>Refreshed daily · 07:30 PT</div>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+  <ul class="heartbeat" id="heartbeat" aria-label="Venue health"></ul>
+  <div id="watchBanner"></div>
+
+  <div class="controls">
+    <div class="tabs" id="tabs" role="group" aria-label="Filter sections"></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search titles, orgs, keywords…" aria-label="Search listings">
+    </div>
+    <select id="sort" aria-label="Sort listings">
+      <option value="pay">Sort: pay, high to low</option>
+      <option value="close">Sort: closing / ending soon</option>
+      <option value="new">Sort: recently first seen</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+
+  <main id="main">
+    <section class="group" id="sec-crypto" data-tab="crypto">
+      <div class="ghead"><h2>Crypto / wallet studies</h2><span class="sub" id="sub-crypto"></span></div>
+      <div class="grid" id="grid-crypto"></div>
+    </section>
+    <section class="group" id="sec-dev" data-tab="dev">
+      <div class="ghead"><h2>Well-paid dev / fintech studies</h2><span class="sub" id="sub-dev"></span></div>
+      <div class="grid" id="grid-dev"></div>
+    </section>
+    <section class="group" id="sec-contests" data-tab="contests">
+      <div class="ghead"><h2>Open audit contests</h2><span class="sub" id="sub-contests"></span></div>
+      <div class="grid" id="grid-contests"></div>
+    </section>
+    <section class="group" id="sec-bounties" data-tab="bounties">
+      <div class="ghead"><h2>Bug bounty programs</h2><span class="sub" id="sub-bounties"></span></div>
+      <div class="grid" id="grid-bounties"></div>
+    </section>
+    <p class="none" id="noResults" hidden>Nothing matches that filter right now.</p>
+  </main>
+
+  <footer class="foot">
+    <p id="watchFoot"></p>
+    <p>Sources: User Interviews listings, Code4rena and Sherlock contests, Immunefi bounty programs, plus a small watchlist of research pages checked by content hash. Pay floors and keywords live in <code>config.json</code>.</p>
+    <p>Static page — data is baked at build time. No network calls, no cookies, no tracking. Listings change on the venues themselves; always confirm pay, eligibility and deadlines at the source before applying.</p>
+    <p><a href="https://github.com/nwfella/paid-research-radar">Source &amp; daily job</a></p>
+  </footer>
+</div>
+
+<script id="radar-data" type="application/json">__RADAR_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var el = document.getElementById("radar-data");
+  var DATA;
+  try { DATA = JSON.parse(el.textContent); } catch (e) {
+    document.getElementById("main").textContent = "Could not parse radar data.";
+    return;
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function mk(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function money(v) {
+    if (v == null || !isFinite(v)) return "";
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+  function compactMoney(v) {
+    if (v == null || !isFinite(v)) return "—";
+    if (v >= 1e6) return "$" + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace(/\.0+$/, "") + "M";
+    if (v >= 1e3) return "$" + Math.round(v / 1e3) + "K";
+    return "$" + Math.round(v);
+  }
+  function fmtDate(s) {
+    if (!s) return "—";
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return "—";
+    return d.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function fmtStamp(s) {
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return "—";
+    return d.toLocaleString("en-US", { weekday: "short", day: "numeric", month: "short", year: "numeric",
+                                      hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  }
+  function closingText(it) {
+    if (it.days_left == null) return "";
+    if (it.days_left <= 0) return it.kind === "panel" ? "closes today" : "ends today";
+    return (it.kind === "panel" ? "closes in " : "ends in ") + it.days_left + "d";
+  }
+
+  var panels = DATA.panels || [];
+  var crypto = panels.filter(function (p) { return p.tier === "crypto"; });
+  var dev = panels.filter(function (p) { return p.tier === "dev"; });
+  var contests = DATA.contests || [];
+  var bounties = DATA.bounties || [];
+  var all = crypto.concat(dev, contests, bounties);
+
+  $("stamp").textContent = fmtStamp(DATA.generated);
+
+  // ---- stats
+  var maxB = bounties.reduce(function (m, b) { return Math.max(m, b.pay || 0); }, 0);
+  var maxContest = contests.reduce(function (m, b) { return Math.max(m, b.pay || 0); }, 0);
+  var stats = [
+    { n: crypto.length, l: "crypto / wallet studies open" },
+    { n: dev.length, l: "dev / fintech studies open" },
+    { n: contests.length, l: "audit contests open" },
+    { n: bounties.length, l: "bounty programs tracked" },
+    { n: compactMoney(maxB), l: "largest bounty cap" },
+    { n: compactMoney(maxContest), l: "largest contest pool" }
+  ];
+  var statWrap = $("stats");
+  stats.forEach(function (s) {
+    var d = mk("div", "stat");
+    d.appendChild(mk("div", "n", String(s.n)));
+    d.appendChild(mk("div", "l", s.l));
+    statWrap.appendChild(d);
+  });
+
+  // ---- venue heartbeat
+  var failed = {};
+  (DATA.errors || []).forEach(function (e) { failed[String(e).split(":")[0].trim()] = true; });
+  var hb = $("heartbeat");
+  var openBySource = {};
+  all.forEach(function (r) { openBySource[r.source] = (openBySource[r.source] || 0) + 1; });
+  Object.keys(DATA.sources || {}).forEach(function (key) {
+    var s = DATA.sources[key];
+    var venue = (DATA.venues || {})[key];
+    var li = mk("li", "hb");
+    li.appendChild(mk("span", "dot"));
+    var text = s.label + " · ";
+    if (failed[key]) {
+      li.className += " err";
+      text += "fetch failed today" + (venue ? " · last " + fmtDate(venue) : "");
+    } else if (!venue && s.kind === "panel") {
+      text += (openBySource[key] || 0) + " relevant open";
+    } else if (!venue) {
+      text += "no dated records";
+    } else {
+      text += "last " + fmtDate(venue);
+      var ageDays = (Date.now() - new Date(venue).getTime()) / 86400000;
+      if (ageDays > 90) li.className += " stale";
+    }
+    li.appendChild(document.createTextNode(text));
+    hb.appendChild(li);
+  });
+
+  // ---- watch banner + footer
+  var changed = (DATA.watch || []).filter(function (w) { return w.changed; });
+  if (changed.length) {
+    var b = mk("div", "banner");
+    b.appendChild(mk("b", null, "Watchlist changed: "));
+    b.appendChild(document.createTextNode(changed.map(function (w) { return w.name; }).join(", ") + " — page content moved since the last check."));
+    $("watchBanner").appendChild(b);
+  }
+  var wf = $("watchFoot");
+  if ((DATA.watch || []).length) {
+    wf.appendChild(document.createTextNode("Watchlist: "));
+    DATA.watch.forEach(function (w, i) {
+      if (i) wf.appendChild(document.createTextNode(" · "));
+      var a = mk("a", null, w.name);
+      a.href = w.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      wf.appendChild(a);
+    });
+  }
+
+  // ---- cards
+  function card(it) {
+    var a = mk("article", "card");
+    var chips = mk("div", "chips");
+    var srcLabel = (DATA.sources[it.source] && DATA.sources[it.source].label) || it.source;
+    chips.appendChild(mk("span", "chip src", srcLabel));
+    if (it.kind === "panel") chips.appendChild(mk("span", "chip tier-" + it.tier, it.tier === "crypto" ? "crypto" : "dev / fintech"));
+    var cl = closingText(it);
+    if (cl) chips.appendChild(mk("span", "chip" + (it.days_left != null && it.days_left <= 3 ? " soon" : ""), cl));
+    a.appendChild(chips);
+
+    var h = mk("h3");
+    var link = mk("a", null, it.title || "(untitled)");
+    link.href = it.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    h.appendChild(link);
+    a.appendChild(h);
+    if (it.org) a.appendChild(mk("div", "org", it.org));
+
+    if (it.pay) {
+      var pay = mk("div", "pay");
+      pay.appendChild(document.createTextNode(money(it.pay)));
+      var suffix = it.kind === "bounty" ? " max cap" : (it.kind === "audit" ? " pool" : "");
+      pay.appendChild(mk("small", null, suffix));
+      a.appendChild(pay);
+    }
+
+    var meta = mk("div", "chips");
+    if (it.duration) meta.appendChild(mk("span", "chip", it.duration));
+    if (it.format) meta.appendChild(mk("span", "chip", it.format));
+    if (it.deadline) meta.appendChild(mk("span", "chip", (it.kind === "panel" ? "apply by " : "ends ") + fmtDate(it.deadline)));
+    (it.langs || []).slice(0, 3).forEach(function (l) { meta.appendChild(mk("span", "chip", l)); });
+    (it.why || []).slice(0, 4).forEach(function (k) { meta.appendChild(mk("span", "chip", k)); });
+    if (meta.childNodes.length) a.appendChild(meta);
+
+    if (it.text) {
+      var det = mk("details");
+      det.appendChild(mk("summary", null, "details"));
+      det.appendChild(mk("p", null, it.text));
+      a.appendChild(det);
+    }
+
+    var foot = mk("div", "cardfoot");
+    var seen = it.seen_at ? "first seen " + fmtDate(it.seen_at) : "";
+    foot.appendChild(mk("span", "chip", seen || (it.updated ? "updated " + fmtDate(it.updated) : "open")));
+    var go = mk("a", "go", "open listing ↗");
+    go.href = it.url; go.target = "_blank"; go.rel = "noopener noreferrer";
+    foot.appendChild(go);
+    a.appendChild(foot);
+    return a;
+  }
+
+  var state = { tab: "all", q: "", sort: "pay" };
+  var SECTIONS = [
+    { tab: "crypto", items: function () { return crypto; }, grid: "grid-crypto", sub: "sub-crypto", sec: "sec-crypto", suffix: "crypto studies" },
+    { tab: "dev", items: function () { return dev; }, grid: "grid-dev", sub: "sub-dev", sec: "sec-dev", suffix: "dev / fintech studies" },
+    { tab: "contests", items: function () { return contests; }, grid: "grid-contests", sub: "sub-contests", sec: "sec-contests", suffix: "contests" },
+    { tab: "bounties", items: function () { return bounties; }, grid: "grid-bounties", sub: "sub-bounties", sec: "sec-bounties", suffix: "bounties" }
+  ];
+
+  function cmp(a, b) {
+    if (state.sort === "close") {
+      var da = a.days_left == null ? 99999 : a.days_left;
+      var db = b.days_left == null ? 99999 : b.days_left;
+      return da - db || (b.pay || 0) - (a.pay || 0);
+    }
+    if (state.sort === "new") {
+      return String(b.seen_at || "").localeCompare(String(a.seen_at || "")) || (b.pay || 0) - (a.pay || 0);
+    }
+    return (b.pay || 0) - (a.pay || 0) || (b.score || 0) - (a.score || 0);
+  }
+  function matches(it) {
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [it.title, it.org, it.text, it.format, (it.why || []).join(" "), (it.langs || []).join(" ")].join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (tok) { return hay.indexOf(tok) !== -1; });
+  }
+
+  function render() {
+    var total = 0;
+    SECTIONS.forEach(function (s) {
+      var list = s.items().filter(matches).slice().sort(cmp);
+      var grid = $(s.grid);
+      grid.textContent = "";
+      var cap = Math.min(list.length, 60);
+      for (var i = 0; i < cap; i++) grid.appendChild(card(list[i]));
+      total += list.length;
+      $(s.sub).textContent = list.length + (list.length > cap ? " open · showing top " + cap : " open");
+      var visible = state.tab === "all" || state.tab === s.tab;
+      $(s.sec).hidden = !visible;
+      if (!list.length) {
+        var none = mk("p", "none", state.q ? "No " + s.suffix + " match that search." : "No open " + s.suffix + " right now — the venues are quiet.");
+        grid.appendChild(none);
+        grid.style.display = "block";
+      } else {
+        grid.style.display = "";
+      }
+    });
+    $("noResults").hidden = true;
+    $("count").textContent = "Showing " + total + " open listings" + (state.q ? " for “" + state.q + "”" : "") +
+      " · " + all.length + " tracked in total";
+    Array.prototype.forEach.call($("tabs").children, function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.tab === state.tab ? "true" : "false");
+    });
+  }
+
+  var tabs = [{ id: "all", label: "All (" + all.length + ")" },
+              { id: "crypto", label: "Crypto studies (" + crypto.length + ")" },
+              { id: "dev", label: "Dev / fintech (" + dev.length + ")" },
+              { id: "contests", label: "Contests (" + contests.length + ")" },
+              { id: "bounties", label: "Bounties (" + bounties.length + ")" }];
+  tabs.forEach(function (t) {
+    var btn = mk("button", "tab", t.label);
+    btn.type = "button";
+    btn.dataset.tab = t.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", function () { state.tab = t.id; render(); });
+    $("tabs").appendChild(btn);
+  });
+  $("q").addEventListener("input", function (e) { state.q = e.target.value || ""; render(); });
+  $("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
